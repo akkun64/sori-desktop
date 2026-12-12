@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Compiles the app and builds the jar (running it needs a display and mpv).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build
+        run: SORI_JAVA_HOME="$JAVA_HOME" ./build.sh
+      - name: Shell syntax
+        run: for f in build.sh install.sh sori-desktop scripts/*.sh; do bash -n "$f"; done

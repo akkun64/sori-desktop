@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Start Sori for desktop. SORI_SCALE sets the UI scale; by default it follows niri's output scale
+# (X apps under xwayland-satellite are drawn at the screen's real pixel size).
+HERE="$(dirname "$(readlink -f "$0")")"
+JAR="${SORI_JAR:-$HERE/build/sori-desktop.jar}"
+[ -f "$JAR" ] || JAR="$HOME/.local/share/sori/sori-desktop.jar"
+find_java() { # a Java 21+ home: $SORI_JAVA_HOME, $JAVA_HOME if new enough, else the newest installed
+    for j in "${SORI_JAVA_HOME:-}" "${JAVA_HOME:-}" $(ls -d /usr/lib/jvm/* 2>/dev/null | sort -rV); do
+        [ -n "$j" ] && [ -x "$j/bin/java" ] || continue
+        v=$("$j/bin/java" -version 2>&1 | head -1 | sed -E 's/.*version "([0-9]+).*/\1/')
+        [ "${v:-0}" -ge 21 ] 2>/dev/null && { echo "$j"; return; }
+    done
+}
+J=$(find_java)
+JAVA=${J:+$J/bin/java}
+[ -n "$JAVA" ] || { echo "Sori needs Java 21 or newer" >&2; exit 1; }
+if [ -z "${SORI_SCALE:-}" ] && command -v niri >/dev/null 2>&1; then
+    SORI_SCALE=$(niri msg outputs 2>/dev/null | awk '/Scale:/ {if ($2 > m) m = $2} END {if (m) print m}')
+fi
+export SORI_SCALE
+# Java draws a blank (white) window under compositors that don't reparent windows (niri, sway, ...).
+export _JAVA_AWT_WM_NONREPARENTING=1
+exec "$JAVA" -Dsun.java2d.uiScale=1 -Xmx512m -jar "$JAR" "$@"
