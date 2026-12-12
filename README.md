@@ -5,10 +5,6 @@ mini player, full player with synced lyrics), written for the desktop in Java/Sw
 It's a new program, not the Android app: it shares only sori-plus's YouTube Music, WARP and
 JSON code, which is plain Java. A copy of it lives in [`shared/`](shared/).
 
-> [!IMPORTANT]
-> **This repository contains Samsung's images** (`res/`, from the phone app). Keep the
-> repository private, and don't redistribute it or the jar built from it.
-
 ## What it does
 
 - **Library tabs:** Playlists, Tracks, Albums, Artists and Folders, built from your music
