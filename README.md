@@ -1,6 +1,6 @@
 # sori-desktop
 
-The [Sori](https://github.com/akkun64/sori-plus) music player for Linux: the same look as the phone app (dark theme, blue tabs,
+The [Sori](https://github.com/SoriHQ/sori-plus) music player for Linux: the same look as the phone app (dark theme, blue tabs,
 mini player, full player with synced lyrics), written for the desktop in Java/Swing.
 It's a new program, not the Android app: it shares only sori-plus's YouTube Music, WARP and
 JSON code, which is plain Java. A copy of it lives in [`shared/`](shared/).
